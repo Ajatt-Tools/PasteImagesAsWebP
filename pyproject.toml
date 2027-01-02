@@ -56,8 +56,7 @@ python = ["3.10", ]
 [tool.hatch.envs.dev.scripts]
 # run as `hatch run dev:scriptname`
 check = "mypy --install-types --non-interactive {args:media_converter tests}"
-format = "$(git rev-parse --show-toplevel)/scripts/format.sh"
-package = "$(git rev-parse --show-toplevel)/scripts/package.sh"
+package = "{root}/scripts/package.sh"
 
 [tool.coverage.run]
 source_pkgs = ["media_converter", "tests"]
@@ -134,11 +133,11 @@ dependencies = [
 
 [tool.hatch.envs.hatch-check-fmt.scripts]
 format-check = [
-    "bash \"$(git rev-parse --show-toplevel)/scripts/format.sh\" --check",
+    "bash \"{root}/scripts/format.sh\" --check",
 ]
 format-fix = [
     # run as: hatch check fmt --fix
-    "bash \"$(git rev-parse --show-toplevel)/scripts/format.sh\" ",
+    "bash \"{root}/scripts/format.sh\" ",
 ]
 
 [tool.hatch.envs.hatch-check-code]
